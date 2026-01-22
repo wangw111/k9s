@@ -32,6 +32,13 @@ build:                   ## Builds the CLI
 	-ldflags "-w -s -X ${PACKAGE}/cmd.version=${VERSION} -X ${PACKAGE}/cmd.commit=${GIT_REV} -X ${PACKAGE}/cmd.date=${DATE}" \
 	-a -tags=${GO_TAGS} -o ${OUTPUT_BIN} main.go
 
+build-loong64:           ## Builds the CLI for LoongArch64
+	@echo "Building k9s for LoongArch64..."
+	@CGO_ENABLED=${CGO_ENABLED} GOOS=linux GOARCH=loong64 go build ${GO_FLAGS} \
+	-ldflags "-w -s -X ${PACKAGE}/cmd.version=${VERSION} -X ${PACKAGE}/cmd.commit=${GIT_REV} -X ${PACKAGE}/cmd.date=${DATE}" \
+	-a -tags=${GO_TAGS} -o ${OUTPUT_BIN}-loong64 main.go
+	@echo "Build complete: ${OUTPUT_BIN}-loong64"
+
 kubectl-stable-version:  ## Get kubectl latest stable version
 	@curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt
 
